@@ -1,0 +1,39 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 26,
+  "modules-left": ["sway/workspaces"],
+  "modules-center": ["custom/divergence"],
+  "modules-right": ["pulseaudio", "network", "battery", "clock"],
+
+  "sway/workspaces": {
+    "all-outputs": true,
+    "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+  },
+  "custom/divergence": {
+    "exec": "echo 1.048596",
+    "interval": "once",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\uf6a9",
+    "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] }
+  },
+  "network": {
+    "format-wifi": "\uf1eb",
+    "format-ethernet": "\uf796",
+    "format-disconnected": "\uf071",
+    "tooltip-format": "{essid} ({signalStrength}%)"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "\uf0e7 {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "states": { "warning": 30, "critical": 15 }
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A %d/%m/%Y}"
+  }
+}

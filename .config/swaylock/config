@@ -1,0 +1,26 @@
+image=~/.local/share/wallpapers/sg_wallpaper.png
+scaling=fill
+font=JetBrains Mono
+indicator-radius=90
+indicator-thickness=8
+show-failed-attempts
+line-uses-inside
+
+inside-color=0b0b0bcc
+ring-color=5a3a24
+key-hl-color=ff8a3d
+bs-hl-color=c2554a
+separator-color=00000000
+text-color=ff8a3d
+
+inside-ver-color=0b0b0bcc
+ring-ver-color=ff8a3d
+text-ver-color=ff8a3d
+
+inside-wrong-color=0b0b0bcc
+ring-wrong-color=c2554a
+text-wrong-color=c2554a
+
+inside-clear-color=0b0b0bcc
+ring-clear-color=7a7772
+text-clear-color=d8d6d0

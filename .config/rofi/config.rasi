@@ -1,0 +1,43 @@
+configuration {
+  modi: "drun,run";
+  show-icons: false;
+  display-drun: "El Psy Kongroo >";
+  drun-display-format: "{name}";
+  font: "JetBrains Mono 12";
+}
+* {
+  bg: #0b0b0bee;
+  bg-alt: #161616;
+  fg: #d8d6d0;
+  fg-dim: #7a7772;
+  nixie: #ff8a3d;
+  nixie-off: #5a3a24;
+  background-color: transparent;
+  text-color: @fg;
+}
+window {
+  width: 600px;
+  background-color: @bg;
+  border: 2px;
+  border-color: @nixie;
+  padding: 16px;
+}
+mainbox { children: [inputbar, listview]; spacing: 12px; }
+inputbar {
+  children: [prompt, entry];
+  spacing: 8px;
+  padding: 8px;
+  border: 0 0 1px 0;
+  border-color: @nixie-off;
+}
+prompt { text-color: @nixie; }
+entry { placeholder: "buscar en la línea de mundo..."; placeholder-color: @fg-dim; }
+listview { lines: 8; scrollbar: false; }
+element { padding: 6px 8px; }
+element-text { background-color: inherit; text-color: inherit; }
+element selected {
+  background-color: @bg-alt;
+  text-color: @nixie;
+  border: 0 0 0 2px;
+  border-color: @nixie;
+}

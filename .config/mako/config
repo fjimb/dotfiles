@@ -1,0 +1,18 @@
+font=JetBrains Mono 10
+background-color=#0b0b0bee
+text-color=#d8d6d0
+border-color=#ff8a3d
+border-size=2
+border-radius=0
+padding=12
+margin=10
+width=360
+default-timeout=5000
+progress-color=over #5a3a24
+
+[urgency=low]
+border-color=#5a3a24
+
+[urgency=critical]
+border-color=#c2554a
+default-timeout=0

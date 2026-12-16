@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Sway (Intel)
+Exec=/usr/local/bin/sway-intel
+Type=Application

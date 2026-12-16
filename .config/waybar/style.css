@@ -1,0 +1,40 @@
+* {
+  font-family: "JetBrains Mono", "Font Awesome 6 Free";
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+window#waybar {
+  background: rgba(11, 11, 11, 0.85);
+  color: #d8d6d0;
+  border-bottom: 1px solid #222222;
+}
+#workspaces button {
+  padding: 0 8px;
+  color: #7a7772;
+  background: transparent;
+}
+#workspaces button.persistent { color: #5a3a24; }
+#workspaces button.focused {
+  color: #ff8a3d;
+  border-bottom: 2px solid #ff8a3d;
+}
+#workspaces button:hover {
+  background: #161616;
+  box-shadow: inherit;
+}
+#custom-divergence {
+  color: #ff8a3d;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 6px #ff8a3d;
+}
+#pulseaudio, #network, #battery, #clock {
+  padding: 0 10px;
+  color: #d8d6d0;
+}
+#clock { color: #ff8a3d; }
+#pulseaudio.muted { color: #7a7772; }
+#battery.warning { color: #ff8a3d; }
+#battery.critical { color: #ff3b3b; }
