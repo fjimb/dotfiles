@@ -38,3 +38,8 @@ window#waybar {
 #pulseaudio.muted { color: #7a7772; }
 #battery.warning { color: #ff8a3d; }
 #battery.critical { color: #ff3b3b; }
+#custom-power {
+  color: #ff8a3d;
+  padding: 0 12px 0 8px;
+}
+#custom-power:hover { color: #c2554a; }

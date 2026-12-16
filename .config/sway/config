@@ -247,3 +247,4 @@ client.urgent           #ff8a3d #5a3a24 #d8d6d0 #ff8a3d #ff8a3d
 
 bindsym $mod+Escape exec swaylock
 exec mako
+bindsym $mod+x exec ~/.local/bin/powermenu

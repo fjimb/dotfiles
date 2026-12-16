@@ -1,0 +1,17 @@
+#!/bin/bash
+lock=$'\uf023  Bloquear'
+suspend=$'\uf186  Suspender'
+logout=$'\uf2f5  Cerrar sesión'
+reboot=$'\uf2f9  Reiniciar'
+poweroff=$'\uf011  Apagar'
+
+choice=$(printf '%s\n' "$lock" "$suspend" "$logout" "$reboot" "$poweroff" \
+  | rofi -dmenu -i -p "Worldline >" -theme-str 'window {width: 320px;} listview {lines: 5;}')
+
+case "$choice" in
+  "$lock")     swaylock -f ;;
+  "$suspend")  swaylock -f && systemctl suspend ;;
+  "$logout")   swaymsg exit ;;
+  "$reboot")   systemctl reboot ;;
+  "$poweroff") systemctl poweroff ;;
+esac

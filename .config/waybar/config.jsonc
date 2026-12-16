@@ -4,7 +4,7 @@
   "height": 26,
   "modules-left": ["sway/workspaces"],
   "modules-center": ["custom/divergence"],
-  "modules-right": ["pulseaudio", "network", "battery", "clock"],
+  "modules-right": ["pulseaudio", "network", "battery", "clock", "custom/power"],
 
   "sway/workspaces": {
     "all-outputs": true,
@@ -31,6 +31,11 @@
     "format-charging": "\uf0e7 {capacity}%",
     "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
     "states": { "warning": 30, "critical": 15 }
+  },
+  "custom/power": {
+    "format": "\uf011",
+    "on-click": "$HOME/.local/bin/powermenu",
+    "tooltip": false
   },
   "clock": {
     "format": "{:%H:%M}",
