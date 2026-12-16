@@ -1,0 +1,79 @@
+[mgr]
+cwd = { fg = "#ff8a3d" }
+find_keyword = { fg = "#ff8a3d", bold = true }
+find_position = { fg = "#ffa565" }
+marker_copied = { fg = "#8a9a6b", bg = "#8a9a6b" }
+marker_cut = { fg = "#c2554a", bg = "#c2554a" }
+marker_marked = { fg = "#7d8a99", bg = "#7d8a99" }
+marker_selected = { fg = "#ff8a3d", bg = "#ff8a3d" }
+count_copied = { fg = "#0b0b0b", bg = "#8a9a6b" }
+count_cut = { fg = "#0b0b0b", bg = "#c2554a" }
+count_selected = { fg = "#0b0b0b", bg = "#ff8a3d" }
+border_symbol = "│"
+border_style = { fg = "#5a3a24" }
+
+[tabs]
+active = { fg = "#0b0b0b", bg = "#ff8a3d", bold = true }
+inactive = { fg = "#7a7772", bg = "#161616" }
+
+[mode]
+normal_main = { fg = "#0b0b0b", bg = "#ff8a3d", bold = true }
+normal_alt = { fg = "#ff8a3d", bg = "#161616" }
+select_main = { fg = "#0b0b0b", bg = "#a6b585", bold = true }
+select_alt = { fg = "#a6b585", bg = "#161616" }
+unset_main = { fg = "#0b0b0b", bg = "#c2554a", bold = true }
+unset_alt = { fg = "#c2554a", bg = "#161616" }
+
+[indicator]
+parent = { fg = "#d8d6d0", bg = "#222222" }
+current = { fg = "#0b0b0b", bg = "#ff8a3d", bold = true }
+preview = { fg = "#d8d6d0", bg = "#222222" }
+
+[status]
+overall = { bg = "#0b0b0b" }
+perm_sep = { fg = "#5a3a24" }
+perm_type = { fg = "#ff8a3d" }
+perm_read = { fg = "#d8d6d0" }
+perm_write = { fg = "#c2554a" }
+perm_exec = { fg = "#a6b585" }
+progress_label = { fg = "#d8d6d0", bold = true }
+progress_normal = { fg = "#ff8a3d", bg = "#161616" }
+progress_error = { fg = "#c2554a", bg = "#161616" }
+
+[input]
+border = { fg = "#ff8a3d" }
+title = { fg = "#ff8a3d" }
+value = { fg = "#d8d6d0" }
+selected = { reversed = true }
+
+[confirm]
+border = { fg = "#ff8a3d" }
+title = { fg = "#ff8a3d" }
+
+[which]
+mask = { bg = "#0b0b0b" }
+cand = { fg = "#ff8a3d" }
+desc = { fg = "#7a7772" }
+
+[tasks]
+border = { fg = "#ff8a3d" }
+title = { fg = "#ff8a3d" }
+
+[help]
+border = { fg = "#ff8a3d" }
+hovered = { fg = "#0b0b0b", bg = "#ff8a3d" }
+
+[notify]
+title_info = { fg = "#a6b585" }
+title_warn = { fg = "#ff8a3d" }
+title_error = { fg = "#c2554a" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#ffa565" },
+  { mime = "{audio,video}/*", fg = "#9a7f8f" },
+  { mime = "application/{zip,gzip,x-tar,x-7z-compressed,x-rar,x-xz,zstd}", fg = "#c2554a" },
+  { mime = "application/{pdf,doc,rtf}", fg = "#7f9994" },
+  { url = "*/", fg = "#ff8a3d" },
+  { url = "*", fg = "#d8d6d0" },
+]

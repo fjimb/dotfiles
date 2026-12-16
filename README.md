@@ -27,16 +27,18 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | Componente | Herramienta | Config |
 |---|---|---|
 | Compositor | Sway | `.config/sway/config` |
-| Barra | Waybar (con divergence meter `1.048596`) | `.config/waybar/` |
+| Barra | Waybar (divergence meter `1.048596` + botón ⏻) | `.config/waybar/` |
 | Lanzador | Rofi (`El Psy Kongroo >`) | `.config/rofi/config.rasi` |
+| Menú de energía | Script con Rofi (`Worldline >`) | `.local/bin/powermenu` |
 | Terminal | Kitty (respaldo: foot) | `.config/kitty/`, `.config/foot/` |
-| Fetch | Fastfetch (estilo Hardware/Software) | `.config/fastfetch/` |
+| Gestor de archivos (TUI) | Yazi | `.config/yazi/theme.toml` |
+| Gestor de archivos (GUI) | Dolphin + esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
+| Fetch | Fastfetch (Hardware/Software + logo de Kurisu) | `.config/fastfetch/` |
 | Notificaciones | Mako | `.config/mako/config` |
 | Bloqueo | Swaylock | `.config/swaylock/config` |
 | Apps GTK | adw-gtk3-dark + overrides | `.config/gtk-3.0/`, `.config/gtk-4.0/` |
-| Apps Qt/KDE | Esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
 | Íconos | Papirus-Dark (carpetas naranjas) | — |
-| Fuente | JetBrains Mono + Font Awesome | — |
+| Fuentes | JetBrains Mono Nerd Font + Font Awesome | — |
 
 ---
 
@@ -47,6 +49,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | `Super + Enter` | Terminal (kitty) |
 | `Super + R` | Rofi |
 | `Super + C` | Cerrar ventana |
+| `Super + X` | Menú de energía |
 | `Super + Esc` | Bloquear pantalla |
 | `Super + 1…5` | Cambiar de escritorio |
 | `Super + Shift + 1…5` | Mover ventana a escritorio |
@@ -64,7 +67,8 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 ```bash
 sudo dnf install sway sway-config-fedora swaylock swayidle waybar rofi kitty foot \
   fastfetch mako libnotify ImageMagick jetbrains-mono-fonts-all \
-  adw-gtk3-theme papirus-icon-theme xdg-desktop-portal-wlr
+  adw-gtk3-theme papirus-icon-theme xdg-desktop-portal-wlr \
+  ffmpeg-free poppler-utils fd-find ripgrep fzf zoxide jq p7zip cargo gcc
 ```
 
 ### 2. Copiar configs
@@ -73,9 +77,10 @@ sudo dnf install sway sway-config-fedora swaylock swayidle waybar rofi kitty foo
 git clone https://github.com/Zul-99/dotfiles.git
 cd dotfiles
 cp -r .config/* ~/.config/
-mkdir -p ~/.local/share/{color-schemes,wallpapers}
+mkdir -p ~/.local/share/{color-schemes,wallpapers} ~/.local/bin
 cp .local/share/color-schemes/* ~/.local/share/color-schemes/
 cp .local/share/wallpapers/* ~/.local/share/wallpapers/
+cp .local/bin/powermenu ~/.local/bin/ && chmod +x ~/.local/bin/powermenu
 ```
 
 ### 3. Sesión con GPU Intel (gráficos híbridos)
@@ -90,7 +95,23 @@ sudo cp system/sway-intel.desktop /usr/share/wayland-sessions/
 
 En la pantalla de login, elegir **Sway (Intel)**.
 
-### 4. Temas GTK, Qt e íconos
+### 4. JetBrains Mono Nerd Font (íconos de yazi)
+
+```bash
+mkdir -p ~/.local/share/fonts/JetBrainsMonoNF
+curl -L -o /tmp/JetBrainsMono.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+unzip -o /tmp/JetBrainsMono.zip -d ~/.local/share/fonts/JetBrainsMonoNF
+fc-cache -f
+```
+
+### 5. Yazi
+
+```bash
+cargo install --force yazi-build
+echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> ~/.bashrc
+```
+
+### 6. Temas GTK, Qt e íconos
 
 ```bash
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -105,7 +126,7 @@ git clone https://github.com/PapirusDevelopmentTeam/papirus-folders.git /tmp/pap
 sudo /tmp/papirus-folders/papirus-folders -C orange --theme Papirus-Dark
 ```
 
-### 5. Fastfetch al abrir kitty
+### 7. Fastfetch al abrir kitty
 
 ```bash
 echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
@@ -119,7 +140,9 @@ echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
 - **Xwayland Video Bridge** (de KDE) se abre solo en Sway. Se desactiva con `OnlyShowIn=KDE;` en su `.desktop` de autostart, más una regla `for_window ... kill` como respaldo.
 - **Fastfetch guarda el logo en caché**: después de cambiar `logo.png`, ejecutar `fastfetch --logo-recache`.
 - **foot** en versiones nuevas usa `[colors-dark]` en lugar de `[colors]`.
+- **Yazi** ya no se instala con `cargo install yazi-fm yazi-cli`; ahora se usa `cargo install --force yazi-build`.
 - Las apps Qt necesitan `QT_QPA_PLATFORMTHEME=kde` (ya incluido en `sway-intel`) para tomar el esquema de colores fuera de Plasma.
+- Para lanzar apps desde la terminal sin que queden amarradas a ella, usar `setsid -f <app>`.
 
 ---
 
@@ -128,6 +151,8 @@ echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
 - Wallpaper y personajes: *Steins;Gate* © MAGES. / Nitroplus. Uso personal, sin fines comerciales.
 - Íconos: [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)
 - Tema GTK: [adw-gtk3](https://github.com/lassekongo83/adw-gtk3)
+- Fuente: [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)
+- Gestor de archivos: [Yazi](https://github.com/sxyazi/yazi)
 
 ---
 
