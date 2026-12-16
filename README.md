@@ -1,0 +1,134 @@
+# 🧪 Future Gadget Lab — Steins;Gate rice para Sway
+
+> *El Psy Kongroo.*
+
+Rice minimalista inspirado en **Steins;Gate** para **Sway** sobre **Fedora 45** (ThinkPad T590).
+Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del divergence meter.
+
+![preview](screenshots/steinsgate.png)
+
+---
+
+## 🎨 Paleta "Divergence Meter"
+
+| Rol | Color | Hex |
+|---|---|---|
+| Fondo (pizarra) | ⬛ | `#0b0b0b` |
+| Superficie | ⬛ | `#161616` / `#222222` |
+| Texto (tiza) | ⬜ | `#d8d6d0` |
+| Texto secundario | ◻️ | `#7a7772` |
+| Acento (nixie encendido) | 🟧 | `#ff8a3d` |
+| Acento apagado (nixie off) | 🟫 | `#5a3a24` |
+
+---
+
+## 🧩 Componentes
+
+| Componente | Herramienta | Config |
+|---|---|---|
+| Compositor | Sway | `.config/sway/config` |
+| Barra | Waybar (con divergence meter `1.048596`) | `.config/waybar/` |
+| Lanzador | Rofi (`El Psy Kongroo >`) | `.config/rofi/config.rasi` |
+| Terminal | Kitty (respaldo: foot) | `.config/kitty/`, `.config/foot/` |
+| Fetch | Fastfetch (estilo Hardware/Software) | `.config/fastfetch/` |
+| Notificaciones | Mako | `.config/mako/config` |
+| Bloqueo | Swaylock | `.config/swaylock/config` |
+| Apps GTK | adw-gtk3-dark + overrides | `.config/gtk-3.0/`, `.config/gtk-4.0/` |
+| Apps Qt/KDE | Esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
+| Íconos | Papirus-Dark (carpetas naranjas) | — |
+| Fuente | JetBrains Mono + Font Awesome | — |
+
+---
+
+## ⌨️ Atajos
+
+| Atajo | Acción |
+|---|---|
+| `Super + Enter` | Terminal (kitty) |
+| `Super + R` | Rofi |
+| `Super + C` | Cerrar ventana |
+| `Super + Esc` | Bloquear pantalla |
+| `Super + 1…5` | Cambiar de escritorio |
+| `Super + Shift + 1…5` | Mover ventana a escritorio |
+| `Super + Shift + R` | Modo resize |
+| `Super + Shift + C` | Recargar Sway |
+| `Super + Shift + E` | Salir de Sway |
+| `Impr Pant` | Captura de pantalla |
+
+---
+
+## 📦 Instalación
+
+### 1. Paquetes
+
+```bash
+sudo dnf install sway sway-config-fedora swaylock swayidle waybar rofi kitty foot \
+  fastfetch mako libnotify ImageMagick jetbrains-mono-fonts-all \
+  adw-gtk3-theme papirus-icon-theme xdg-desktop-portal-wlr
+```
+
+### 2. Copiar configs
+
+```bash
+git clone https://github.com/Zul-99/dotfiles.git
+cd dotfiles
+cp -r .config/* ~/.config/
+mkdir -p ~/.local/share/{color-schemes,wallpapers}
+cp .local/share/color-schemes/* ~/.local/share/color-schemes/
+cp .local/share/wallpapers/* ~/.local/share/wallpapers/
+```
+
+### 3. Sesión con GPU Intel (gráficos híbridos)
+
+El T590 tiene Intel UHD 620 + NVIDIA MX250. Sway se lanza solo con la Intel mediante un wrapper:
+
+```bash
+sudo cp system/sway-intel /usr/local/bin/
+sudo chmod +x /usr/local/bin/sway-intel
+sudo cp system/sway-intel.desktop /usr/share/wayland-sessions/
+```
+
+En la pantalla de login, elegir **Sway (Intel)**.
+
+### 4. Temas GTK, Qt e íconos
+
+```bash
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+gsettings set org.gnome.desktop.interface accent-color 'orange'
+gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+plasma-apply-colorscheme SteinsGate
+kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
+kwriteconfig6 --file kdeglobals --group General --key TerminalApplication kitty
+
+git clone https://github.com/PapirusDevelopmentTeam/papirus-folders.git /tmp/papirus-folders
+sudo /tmp/papirus-folders/papirus-folders -C orange --theme Papirus-Dark
+```
+
+### 5. Fastfetch al abrir kitty
+
+```bash
+echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
+```
+
+---
+
+## 🛠️ Notas y troubleshooting
+
+- **Fedora 45 usa kmscon** como consola: Sway no arranca desde una TTY porque kmscon ocupa el GPU. Hay que iniciarlo desde la pantalla de login.
+- **Xwayland Video Bridge** (de KDE) se abre solo en Sway. Se desactiva con `OnlyShowIn=KDE;` en su `.desktop` de autostart, más una regla `for_window ... kill` como respaldo.
+- **Fastfetch guarda el logo en caché**: después de cambiar `logo.png`, ejecutar `fastfetch --logo-recache`.
+- **foot** en versiones nuevas usa `[colors-dark]` en lugar de `[colors]`.
+- Las apps Qt necesitan `QT_QPA_PLATFORMTHEME=kde` (ya incluido en `sway-intel`) para tomar el esquema de colores fuera de Plasma.
+
+---
+
+## 🙏 Créditos
+
+- Wallpaper y personajes: *Steins;Gate* © MAGES. / Nitroplus. Uso personal, sin fines comerciales.
+- Íconos: [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)
+- Tema GTK: [adw-gtk3](https://github.com/lassekongo83/adw-gtk3)
+
+---
+
+<p align="center"><i>"Este es el destino que eligió Steins;Gate."</i></p>
