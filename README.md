@@ -76,7 +76,7 @@ sudo dnf install sway sway-config-fedora swaylock swayidle waybar rofi kitty foo
 ### 2. Copiar configs
 
 ```bash
-git clone https://github.com/Zul-99/dotfiles.git
+git clone https://github.com/fjimb/dotfiles.git
 cd dotfiles
 cp -r .config/* ~/.config/
 mkdir -p ~/.local/share/{color-schemes,wallpapers} ~/.local/bin
