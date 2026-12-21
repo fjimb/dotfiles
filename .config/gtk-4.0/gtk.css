@@ -10,3 +10,4 @@
 @define-color card_bg_color #161616;
 @define-color popover_bg_color #161616;
 @define-color dialog_bg_color #161616;
+@import 'colors.css';
