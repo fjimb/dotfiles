@@ -1,0 +1,27 @@
+#!/bin/bash
+export NEWT_COLORS='
+root=lightgray,black
+roottext=lightgray,black
+window=lightgray,black
+border=brown,black
+shadow=black,black
+title=brown,black
+label=gray,black
+textbox=lightgray,black
+acttextbox=black,brown
+entry=white,black
+disentry=gray,black
+checkbox=lightgray,black
+actcheckbox=black,brown
+button=black,gray
+actbutton=black,brown
+compactbutton=lightgray,black
+listbox=lightgray,black
+actlistbox=black,brown
+sellistbox=brown,black
+actsellistbox=black,brown
+helpline=gray,black
+emptyscale=black,black
+fullscale=brown,black
+'
+exec kitty --class wifimenu -e nmtui

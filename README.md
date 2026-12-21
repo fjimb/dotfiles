@@ -30,6 +30,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | Barra | Waybar (divergence meter `1.048596` + botón ⏻) | `.config/waybar/` |
 | Lanzador | Rofi (`El Psy Kongroo >`) | `.config/rofi/config.rasi` |
 | Menú de energía | Script con Rofi (`Worldline >`) | `.local/bin/powermenu` |
+| Menú Wi-Fi | `nmtui` en Kitty flotante con colores SG (clic en el ícono de red) | `.local/bin/wifimenu` |
 | Terminal | Kitty (respaldo: foot) | `.config/kitty/`, `.config/foot/` |
 | Gestor de archivos (TUI) | Yazi | `.config/yazi/theme.toml` |
 | Gestor de archivos (GUI) | Dolphin + esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
@@ -68,7 +69,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 sudo dnf install sway sway-config-fedora swaylock swayidle waybar rofi kitty foot \
   fastfetch mako libnotify ImageMagick jetbrains-mono-fonts-all \
   adw-gtk3-theme papirus-icon-theme xdg-desktop-portal-wlr \
-  ffmpeg-free poppler-utils fd-find ripgrep fzf zoxide jq p7zip cargo gcc
+  NetworkManager-tui ffmpeg-free poppler-utils fd-find ripgrep fzf zoxide jq p7zip cargo gcc
 ```
 
 ### 2. Copiar configs
@@ -80,7 +81,7 @@ cp -r .config/* ~/.config/
 mkdir -p ~/.local/share/{color-schemes,wallpapers} ~/.local/bin
 cp .local/share/color-schemes/* ~/.local/share/color-schemes/
 cp .local/share/wallpapers/* ~/.local/share/wallpapers/
-cp .local/bin/powermenu ~/.local/bin/ && chmod +x ~/.local/bin/powermenu
+cp .local/bin/{powermenu,wifimenu} ~/.local/bin/ && chmod +x ~/.local/bin/{powermenu,wifimenu}
 ```
 
 ### 3. Sesión con GPU Intel (gráficos híbridos)
