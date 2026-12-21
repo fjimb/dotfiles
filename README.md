@@ -32,6 +32,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | Menú de energía | Script con Rofi (`Worldline >`) | `.local/bin/powermenu` |
 | Menú Wi-Fi | `nmtui` en Kitty flotante con colores SG (clic en el ícono de red) | `.local/bin/wifimenu` |
 | Terminal | Kitty (respaldo: foot) | `.config/kitty/`, `.config/foot/` |
+| Editor | Zed (tema `Steins Gate Nixie`) | `.config/zed/themes/` |
 | Gestor de archivos (TUI) | Yazi | `.config/yazi/theme.toml` |
 | Gestor de archivos (GUI) | Dolphin + esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
 | Fetch | Fastfetch (Hardware/Software + logo de Kurisu) | `.config/fastfetch/` |
@@ -132,6 +133,10 @@ sudo /tmp/papirus-folders/papirus-folders -C orange --theme Papirus-Dark
 ```bash
 echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
 ```
+
+### 8. Tema de Zed
+
+El tema se copia en el paso 2. Para activarlo: `Ctrl+Shift+P` → `theme selector: toggle` → **Steins Gate Nixie**.
 
 ---
 
