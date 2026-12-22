@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Steins;Gate
+Description=Login Steins;Gate con paleta nixie
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Screenshot=vista.png
+Theme-Id=steinsgate
+Theme-API=2.0
+QtVersion=6

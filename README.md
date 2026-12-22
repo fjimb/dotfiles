@@ -37,7 +37,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | Gestor de archivos (GUI) | Dolphin + esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
 | Fetch | Fastfetch (Hardware/Software + logo de Kurisu) | `.config/fastfetch/` |
 | Notificaciones | Mako | `.config/mako/config` |
-| Login | Plasma Login Manager (wallpaper, colores y reloj propios) | `system/sg-login/` |
+| Login | SDDM con tema propio (alternativa: Plasma Login Manager) | `system/sg-sddm/`, `system/sg-login/` |
 | Bloqueo | Swaylock | `.config/swaylock/config` |
 | Apps GTK | adw-gtk3-dark + overrides | `.config/gtk-3.0/`, `.config/gtk-4.0/` |
 | Íconos | Papirus-Dark (carpetas naranjas) | — |
@@ -139,9 +139,24 @@ echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
 
 El tema se copia en el paso 2. Para activarlo: `Ctrl+Shift+P` → `theme selector: toggle` → **Steins Gate Nixie**.
 
-### 9. Pantalla de login (Plasma Login Manager)
+### 9. Pantalla de login (SDDM)
 
-![login](screenshots/login.png)
+![login](system/sg-sddm/steinsgate/vista.png)
+
+```bash
+sudo dnf install sddm sddm-wayland-sway
+sddm-greeter-qt6 --test-mode --theme system/sg-sddm/steinsgate   # vista previa
+sudo bash system/sg-sddm/instalar.sh activar                     # se ve al reiniciar
+sudo bash system/sg-sddm/instalar.sh volver                      # vuelve al login de KDE
+```
+
+- La sesión preseleccionada la primera vez se cambia en `steinsgate/theme.conf` (`sesion=`).
+- El login usa solo la tarjeta gráfica principal (`sg-sddm-compositor`).
+- `volver` requiere tener instalado Plasma Login Manager.
+
+#### Alternativa: Plasma Login Manager
+
+![login KDE](screenshots/login.png)
 
 ```bash
 sudo bash system/sg-login/instalar.sh            # wallpaper oscurecido
