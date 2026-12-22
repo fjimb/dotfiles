@@ -16,14 +16,15 @@
     "tooltip": false
   },
   "pulseaudio": {
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "format": "{icon} {volume}%",
-    "format-muted": "\uf6a9",
+    "format-muted": "\udb81\udd81",
     "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] }
   },
   "network": {
   "on-click": "$HOME/.local/bin/wifimenu",
     "format-wifi": "\uf1eb",
-    "format-ethernet": "\uf796",
+    "format-ethernet": "\udb80\ude00",
     "format-disconnected": "\uf071",
     "tooltip-format": "{essid} ({signalStrength}%)"
   },

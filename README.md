@@ -97,7 +97,7 @@ sudo cp system/sway-intel.desktop /usr/share/wayland-sessions/
 
 En la pantalla de login, elegir **Sway (Intel)**.
 
-### 4. JetBrains Mono Nerd Font (íconos de yazi)
+### 4. JetBrains Mono Nerd Font (íconos de Waybar y yazi)
 
 ```bash
 mkdir -p ~/.local/share/fonts/JetBrainsMonoNF
