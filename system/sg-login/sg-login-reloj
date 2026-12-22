@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# Arma una copia del módulo de KDE con el reloj cambiado. Si KDE actualiza
+# su reloj, no hace nada y el login usa el normal.
+set -eu
+SYS=/usr/lib64/qt6/qml/org/kde/breeze/components
+SUMA=182941183dd7f7c164a2239d24d8c91d5e6c050e5d985537bdf5d0376800a52d
+BASE=$1
+D=$BASE/org/kde/breeze/components
+rm -rf -- "$BASE/org"
+echo "$SUMA  $SYS/Clock.qml" | sha256sum -c --status || exit 0
+mkdir -p "$D"
+cp "$SYS"/*.qml "$D/"
+cp "${2:-/usr/local/share/sg-login/Clock.qml}" "$D/Clock.qml"
+grep -vE '^(prefer|plugin|classname|linktarget|typeinfo) ' "$SYS/qmldir" > "$D/qmldir"

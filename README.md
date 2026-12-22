@@ -37,6 +37,7 @@ Pizarra negra, tiza y un solo acento cálido: el ámbar de los tubos nixie del d
 | Gestor de archivos (GUI) | Dolphin + esquema `SteinsGate.colors` | `.local/share/color-schemes/` |
 | Fetch | Fastfetch (Hardware/Software + logo de Kurisu) | `.config/fastfetch/` |
 | Notificaciones | Mako | `.config/mako/config` |
+| Login | Plasma Login Manager (wallpaper, colores y reloj propios) | `system/sg-login/` |
 | Bloqueo | Swaylock | `.config/swaylock/config` |
 | Apps GTK | adw-gtk3-dark + overrides | `.config/gtk-3.0/`, `.config/gtk-4.0/` |
 | Íconos | Papirus-Dark (carpetas naranjas) | — |
@@ -138,11 +139,24 @@ echo '[ "$TERM" = "xterm-kitty" ] && fastfetch' >> ~/.bashrc
 
 El tema se copia en el paso 2. Para activarlo: `Ctrl+Shift+P` → `theme selector: toggle` → **Steins Gate Nixie**.
 
+### 9. Pantalla de login (Plasma Login Manager)
+
+![login](screenshots/login.png)
+
+```bash
+sudo bash system/sg-login/instalar.sh            # wallpaper oscurecido
+sudo bash system/sg-login/instalar.sh original   # wallpaper sin oscurecer
+sudo bash system/sg-login/instalar.sh deshacer   # vuelve al login de antes
+```
+
+Reiniciar para verlo. Si no se puede entrar: `Ctrl+Alt+F3`, iniciar sesión y ejecutar la opción `deshacer`.
+
 ---
 
 ## 🛠️ Notas y troubleshooting
 
 - **Fedora 45 usa kmscon** como consola: Sway no arranca desde una TTY porque kmscon ocupa el GPU. Hay que iniciarlo desde la pantalla de login.
+- **Reloj del login**: Plasma Login Manager no permite moverlo, así que se usa una copia del `Clock.qml` de KDE con otra posición. Si KDE actualiza ese archivo, el reloj vuelve al centro; hay que rehacer `Clock.qml` y actualizar `SUMA` en `sg-login-reloj`.
 - **Xwayland Video Bridge** (de KDE) se abre solo en Sway. Se desactiva con `OnlyShowIn=KDE;` en su `.desktop` de autostart, más una regla `for_window ... kill` como respaldo.
 - **Fastfetch guarda el logo en caché**: después de cambiar `logo.png`, ejecutar `fastfetch --logo-recache`.
 - **foot** en versiones nuevas usa `[colors-dark]` en lugar de `[colors]`.
